@@ -23,5 +23,14 @@ dj3   192.168.1.216   52:54:00:73:6f:47   dj1.ufixu.com
 
 Just to set the context, VMs create their own MAC addresses, thus the set suggested will be fine as we'll seed them.  From the MAC address, the DCHP server should provide a fixed IP number, lastly depending on how fancy your setup is, you may be able to assign a private or public FQDN to each planned VM.
 
-Build the base system.  Use Centos7 and do a minimal install to keep the footprint small.  Once that is done you'll need to load up git, vagrant and ansible.  Git and ansible are straight forward yum installs.  Vagrant has a yum component but the libvirt provisioner needs to be added and is often tricky on Centos7 (thus the Fed33 suggestion).
+Build the base system.  Use Centos7 and do a minimal install to keep the footprint small.  Once that is done you'll need to load up git, vagrant and ansible.  Git and ansible are straight forward yum installs.  Vagrant has a yum component but the libvirt provisioner needs to be added and is often tricky on Centos7 (thus the Fed33 suggestion)
+
+sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+sudo yum -y install libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel
+sudo systemctl enable --now libvirtd
+vagrant plugin install vagrant
+
+sudo usermod -a -G libvirt $( id -un )
+
+https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/
 
