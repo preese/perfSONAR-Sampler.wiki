@@ -30,46 +30,22 @@ Next let's plan the name, IP, MAC addr, and domain name needed for the project.
 Just to set the context, VMs create their own MAC addresses, thus the set suggested will be fine as we will seed them to the vm's. From the MAC address, the DCHP server should provide the fixed IP number, lastly depending on how fancy your setup is, you may be able to assign a private or public FQDN to each planned VM.
 
 
-Build the base system with its own hard coded MAC and IP, *with the user 'vagrant' and any pword you'll remember*. Use Centos7 and do a minimal install to keep the footprint small. Once that is done you'll need to load up Git, Ansible and Vagrant. Git and Ansible are straight forward yum installs. Vagrant has a yum component but the libvirt provisioner needs to be added and is often tricky.
+Build the base system with its own hard coded MAC and IP, **with the user 'vagrant' and any pword you'll remember**. Use Centos7 and do a minimal install to keep the footprint small. Once that is done you'll need to load up Git, Ansible and Vagrant. Git and Ansible are straight forward yum installs. Vagrant has a yum component but the libvirt provisioner needs to be added and is often tricky.
 
 Vagrant install on Centos 7:
-
-sudo yum install -y yum-utils sudo yum-config-manager --add-rep
-
-
-https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo 
-
-
-sudo yum -y install libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel 
-
-
-sudo systemctl enable --now libvirtd 
-
-
+```
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-rep https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+sudo yum -y install libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel
+sudo systemctl enable --now libvirtd
+vagrant plugin install vagrant-libvirt
+  
 sudo gpasswd -a ${USER} libvirt newgrp libvirt
-
-See this URL for more info: https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/
+```
+See this URL for more info: **https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/**
 
 
 Make a SSH key for the Vagrant user:
-
-
+```
 ssh-keygen -o -a 256 -t ed25519
-
-
-
-
-
-Sequence: 0. Configure basic box
-
-    a. load Centos 7 minimal, with the user 'vagrant' any pword you'll remember
-    b. make a ssh key for the vagrant user
-    c. load git and ansible.  Follow steps to add vagrant.
-1. Vagrant up all 7 systems. (Vagrantfile plus two .json files are copied to the /vagrant directory on all systems, really only needed on md) 2. ansible ps and dj basic rpms (ps-proj.yml) 3. ansible md for rpms and start services (md-maddash.yml) 4. ansible ps to load .json file (ps-task.yml)
-
-5. ansible md to add in disjoint lines (md-dj.yml) 6. andible dj to load .json file (ps-dj.yml)
-maddash.yml maddash-dj.yml
-
-node.yml mesh.yml dj.yml
-
-
+```
