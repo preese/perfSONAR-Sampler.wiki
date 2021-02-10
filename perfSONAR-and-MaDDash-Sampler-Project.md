@@ -10,10 +10,10 @@ A few more setup details.  You'll need to have management access to a DHCP serve
 
 Next let's plan the name,  IP, MAC addr, and domain name needed for the project.
 
-vm1   192.168.1.210   52:54:00:73:6f:41   vm1.ufixu.com
-vm2   192.168.1.211   52:54:00:73:6f:42   vm2.ufixu.com
-vm3   192.168.1.212   52:54:00:73:6f:43   vm3.ufixu.com
-md    192.168.1.213   52:54:00:73:6f:44   md.ufixu.com
+|vm1|192.168.1.210|52:54:00:73:6f:41|vm1.ufixu.com|
+|vm2|192.168.1.211|52:54:00:73:6f:42|vm2.ufixu.com|
+|vm3|192.168.1.212|52:54:00:73:6f:43|vm3.ufixu.com|
+|md|192.168.1.213|52:54:00:73:6f:44|md.ufixu.com|
 
 dj1   192.168.1.214   52:54:00:73:6f:45   dj1.ufixu.com
 dj2   192.168.1.215   52:54:00:73:6f:46   dj1.ufixu.com
