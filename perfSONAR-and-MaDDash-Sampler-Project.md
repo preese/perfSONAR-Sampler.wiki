@@ -27,7 +27,7 @@ Next let's plan the name, IP, MAC addr, and domain name needed for the project.
 |dj2|192.168.1.215|52:54:00:73:6f:46|dj2.ufixu.com|
 |dj3|92.168.1.216|52:54:00:73:6f:47|dj3.ufixu.com|
 
-Just to set the context, VMs create their own MAC addresses, thus the set suggested will be fine as we will seed them to the vm's. From the MAC address, the DCHP server should provide the fixed IP number, lastly depending on how fancy your setup is, you may be able to assign a private or public FQDN to each planned VM.
+To set the context, VMs create their own MAC addresses, thus the set suggested will be fine, as we will seed them to the vm's. From the MAC address, the DCHP server should provide the fixed IP number, lastly depending on how fancy your setup is, you may be able to assign a private or public FQDN to each planned VM.
 
 
 Build the base system with its own hard coded MAC and IP, **with the user 'vagrant' and any pword you'll remember**. Use Centos7 and do a minimal install to keep the footprint small. Once that is done you'll need to load up Git, Ansible and Vagrant. Git and Ansible are straight forward yum installs. Vagrant has a yum component but the libvirt provisioner needs to be added and is often tricky.
