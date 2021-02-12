@@ -23,9 +23,9 @@ Next let's plan the name, IP, MAC addr, and domain names needed for the project.
 |vm3|192.168.1.212|52:54:00:73:6f:43|vm3.ufixu.com|
 |md|192.168.1.213|52:54:00:73:6f:44|md.ufixu.com|
 |  |  |  |  |
-|dj1|92.168.1.214|52:54:00:73:6f:45|dj1.ufixu.com|
+|dj1|192.168.1.214|52:54:00:73:6f:45|dj1.ufixu.com|
 |dj2|192.168.1.215|52:54:00:73:6f:46|dj2.ufixu.com|
-|dj3|92.168.1.216|52:54:00:73:6f:47|dj3.ufixu.com|
+|dj3|192.168.1.216|52:54:00:73:6f:47|dj3.ufixu.com|
 
 To set the context, VMs create their own MAC addresses, thus the set suggested will be fine, as we will seed them to the vm's. From the MAC address, the DCHP server should provide the fixed IP number indicated, lastly, depending on how fancy your setup is, you may be able to assign a private or public FQDN to each planned VM.
 
