@@ -29,6 +29,9 @@ Next let's plan the name, IP, MAC addr, and domain names needed for the project.
 |dj2|192.168.1.215|52:54:00:73:6f:46|dj2.ufixu.com|
 |dj3|192.168.1.216|52:54:00:73:6f:47|dj3.ufixu.com|
 
+If you make changes to the above table, plan to make similar edits to:  Vagrantfile, review all the .yml files and possibly mesh.json & disjoint.json.
+
+
 To set the context, VMs create their own MAC addresses, thus the set suggested will be fine, as we will seed them to the vm's. From the MAC address, the DCHP server should provide the fixed IP number indicated, lastly, depending on how fancy your setup is, you may be able to assign a private or public FQDN to each planned VM.
 
 
@@ -71,4 +74,4 @@ ssh-keygen -o -a 256 -t ed25519
 ```
 
 
-Return the project README.md page for more steps, now that the base system is setup and ready to be used.
+Return to the project README.md page for more steps, now that the base system is setup and ready to be used.
