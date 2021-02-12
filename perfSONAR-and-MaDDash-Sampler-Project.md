@@ -33,11 +33,11 @@ To set the context, VMs create their own MAC addresses, thus the set suggested w
 Build the base system with its own hard coded MAC and IP, **with the user 'vagrant' (sudo enabled) and any pword you'll remember**. Use Centos7, do a minimal install to keep the footprint small. 
 
 
-The base host needs two ethernet interfaces, but only one needs to be active.  The easiest way to get this setup is to only plug in one ethernet cable to the base system during this initial install.  Once the OS is installed, plug in the second ethernet cable into the second port or plug in the USC-enet adapter with the ethernet cable connected.  Then use the following commands:
+The base host needs two ethernet interfaces, but only one needs to be active.  The easiest way to get this setup is to only plug in one ethernet cable to the base system during this initial install.  Once the OS is installed, plug in the second ethernet cable into the second port or plug in the USB-enet adapter with the ethernet cable connected.  Then use the following commands:
 ```
 ip a
    (use this to identify the second interface, on the Nuc, with USB-enet connector it is
-   enp0s20f0u2 typically if the network has DNCP enabled, this will be assigned an IP
+   enp0s20f0u2 typically if the network has DHCP enabled, this will be assigned an IP
    address when the cable is plugged in)
 sudo nmcli dev disconnect enp0s20f0u2
 ip a
@@ -54,15 +54,19 @@ sudo yum install -y yum-utils
 sudo yum-config-manager --add-rep https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
 sudo yum -y install libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel
 sudo systemctl enable --now libvirtd
-vagrant plugin install vagrant-libvirt
   
-gpasswd -a ${USER} libvirt 
+sudo usermod -a -G libvirt $( id -un ) 
 newgrp libvirt
 
-See this URL for more info: **https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/**
+vagrant plugin install vagrant-libvirt
+
+See this URL for more info: https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/
 ```
 
 Make a SSH key for the Vagrant user:
 ```
 ssh-keygen -o -a 256 -t ed25519
 ```
+
+
+Return the project README.md page for more steps, now that the base system is setup and ready to be used.
