@@ -57,7 +57,7 @@ With all of this accomplished, there are just a few more things to establish.  T
 Next let's plan the name, IP, and MAC addr needed for the project.
 
 |Name |IP# |Mac Addr |
-| ---| ---| ---| ---|
+| ---| ---| ---|
 |ps1|192.168.1.210|52:54:00:73:6f:41|
 |ps2|192.168.1.211|52:54:00:73:6f:42|
 |ps3|192.168.1.212|52:54:00:73:6f:43|
