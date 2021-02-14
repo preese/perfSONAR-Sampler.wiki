@@ -51,21 +51,21 @@ ssh-keygen -o -a 256 -t ed25519
 ```
 
 
-With all of this accomplished, there are just a few more things to establish.  To start you'll need to have management access to a DHCP and DNS server. For networking IPs, you could be bold and use a public network or more likely use a non-routable private segment. The project git files use the 192.168.1.0/24 net, but that can be adjusted if needed (see maddash.yml).
+With all of this accomplished, there are just a few more things to establish.  To start you'll need to have management access to a DHCP. For networking IPs, you could be bold and use a public network or more likely use a non-routable private segment. The project git files use the 192.168.1.0/24 net, but that can be adjusted if needed (see maddash.yml).
 
 
-Next let's plan the name, IP, MAC addr, and domain names needed for the project.
+Next let's plan the name, IP, and MAC addr needed for the project.
 
-|Name |IP# |Mac Addr |FQDN |
+|Name |IP# |Mac Addr |
 | ---| ---| ---| ---|
-|vm1|192.168.1.210|52:54:00:73:6f:41|vm1.ufixu.com|
-|vm2|192.168.1.211|52:54:00:73:6f:42|vm2.ufixu.com|
-|vm3|192.168.1.212|52:54:00:73:6f:43|vm3.ufixu.com|
-|md|192.168.1.213|52:54:00:73:6f:44|md.ufixu.com|
+|ps1|192.168.1.210|52:54:00:73:6f:41|
+|ps2|192.168.1.211|52:54:00:73:6f:42|
+|ps3|192.168.1.212|52:54:00:73:6f:43|
+|md|192.168.1.213|52:54:00:73:6f:44|
 |  |  |  |  |
-|dj1|192.168.1.214|52:54:00:73:6f:45|dj1.ufixu.com|
-|dj2|192.168.1.215|52:54:00:73:6f:46|dj2.ufixu.com|
-|dj3|192.168.1.216|52:54:00:73:6f:47|dj3.ufixu.com|
+|dj1|192.168.1.214|52:54:00:73:6f:45|
+|dj2|192.168.1.215|52:54:00:73:6f:46|
+|dj3|192.168.1.216|52:54:00:73:6f:47|
 
 If you make changes to the above table, plan to make similar edits to: Vagrantfile, review all the .yml files and possibly mesh.json & disjoint.json.
 
