@@ -71,4 +71,4 @@ If you make changes to the above table, plan to make similar edits to: Vagrantfi
 To set the context, VMs create their own MAC addresses, thus the set suggested will be fine, as the suggested MAC addrs will be seeded to the VMs. From the MAC address, the DCHP server should provide a fixed IP number indicated.  Lastly, depending on your setup, you may be able to assign a private or public FQDN for each planned VM.
 
 
-Now that the base system is done and a plan the VM names, IP, MAC addr has been created, return to the project [README.md](../../README.md) page for more steps.
+Now that the base system is done and a plan the VM names, IP, MAC addr has been created, return to the project [README.md](../README.md) page for more steps.
