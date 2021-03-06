@@ -27,11 +27,11 @@ ip a
 ```
 
 
-Once that is done you'll need to load Git, Ansible and Vagrant. Git and Ansible are straight forward yum installs. Vagrant has a yum component and the libvirt provisioner needs to be added.
+Once that is done you'll need to load Ansible and Vagrant. Ansible is a straight forward yum install. Vagrant has a yum component and the libvirt provisioner needs to be added.
 
 Tool install on Centos 7:
 ```
-sudo yum install -y git ansible
+sudo yum install -y ansible
 sudo yum install -y yum-utils
 sudo yum-config-manager --add-rep https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
 sudo yum -y install libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel
@@ -51,7 +51,7 @@ ssh-keygen -o -a 256 -t ed25519
 ```
 
 
-With all of this accomplished, there are just a few more things to establish.  To start you'll need to have management access to a DHCP. For networking IPs, you could be bold and use a public network or more likely use a non-routable private segment. The project git files use the 192.168.1.0/24 net, but that can be adjusted if needed (see maddash.yml).
+With all of this accomplished, there are just a few more things to establish.  To start you'll need to have management access to a DHCP. For networking IPs, you could be bold and use a public network or more likely use a non-routable private segment. The project files use the 192.168.1.0/24 net, but that can be adjusted if needed (see maddash.yml).
 
 
 Next let's plan the name, IP, and MAC addr needed for the project.
