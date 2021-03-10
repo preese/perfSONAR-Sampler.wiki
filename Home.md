@@ -24,7 +24,7 @@ ip a
 sudo nmcli dev disconnect enp0s20f0u2
    (this disconnects the port but leaves it in an 'up' state)
 ip a
-   (confirm the second interface is still listed, and up, but does not have any IP addresses)
+   (confirm the second interface is listed, and up, but no IP addresses)
 ```
 
 
@@ -34,7 +34,7 @@ Tool install on Centos 7:
 ```
 sudo yum install -y yum-utils
 sudo yum-config-manager --add-rep https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
-sudo yum -y install ansible vagrant rsync libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel
+sudo yum -y install ansible vagrant rsync libvirt-daemon-kvm libvirt-client gcc-c++ make libstdc++-devel libvirt-devel
 sudo systemctl enable --now libvirtd
   
 sudo usermod -a -G libvirt $( id -un ) 
@@ -42,7 +42,7 @@ newgrp libvirt
 
 vagrant plugin install vagrant-libvirt
 
-      (See this [URL](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info)
+      See this [URL](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info.
 ```
 
 Make a SSH key for the Vagrant user:
@@ -58,9 +58,9 @@ With all of this accomplished, there are just a few more things to establish.  T
 
 Here is the chart for my systems.  You'll need to make one of these using your available IPs (and names, perhaps).  VM MAC addresses are ephemeral in nature, so using the ones suggested would be easiest, though not required.
 
-Second host interface name:  enp0s20f0u2
+**Second host interface name:**  enp0s20f0u2
 
-Address segment for the IPs in use:  192.168.1.0/24
+**Address segment for the IPs in use:**  192.168.1.0/24
 
 |Name |IP# |Mac Addr |
 | ---| ---| ---|
@@ -76,15 +76,14 @@ Address segment for the IPs in use:  192.168.1.0/24
 When you make changes to the above chart, plan to make similar edits to:
 
 top section of Vagrantfile
-
 top sections of both mesh.json and disjoint.json
-
 the hosts file
 
 Then the IP for that MaDDash server is used in several files.  If you can leave it at 192.168.1.213, you'll save yourself some edits.  If not plan to edit:
 
-Testpoint-MaDDashbuild.yml 2 instances of 192.168.1.213 and one use of the address segment
-Maddash-dj.yml  2 instances of 192.168.1.213
+Testpoint-MaDDashbuild.yml.    2 instances of 192.168.1.213 and one use of the address segment
+
+Maddash-dj.yml     2 instances of 192.168.1.213
 
 
-Now that the base system is done and a updated chart in hand, return to the project [README.md/Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
+Now that the base system is done and an updated chart in hand, return to the project [README.md/Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
