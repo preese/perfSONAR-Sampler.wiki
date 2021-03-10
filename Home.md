@@ -7,7 +7,7 @@ This project doesn't do any network monitoring! It does show how you can set up 
 This is essentially a virtual machine implementation of Andy Lake's [MaDDash Quick Install Guide v4](https://docs.google.com/document/d/1k7FT66MKPy3JjpD5k0OFAFlTpSdFmZ6huhTUDQ2rGGY/edit?usp=sharing) document.
 
 
-The project has been intentionally tested this on a small system, an Intel Nuc (NUC8i3BEK). It has a dual core Intel Core i3-8109U, 8G of RAM, and a 230g M.2 SATA drive. The project works on this level of hardware. If you have a larger box for this demo system, it will make the install and operation smoother.
+The project has been intentionally tested this on a small system, an Intel Nuc (NUC8i3BEK). It has a dual core Intel Core i3-8109U, 8G of RAM, and a 230g M.2 SATA drive. The project works on this level of hardware.
 
 
 The project uses libvirt KVM virtual machines and Centos 7, (the perfSONAR/MaDDash VMs also use Centos 7). Related to using libvirt VMs, the project uses Macvtap networking. This has a number of advantages not discussed here. It does require one extra bit of hardware however. The base system needs a second ethernet port! Many systems come native with that, use that if your system has it. The Nuc doesn't have the second port so a 'USB3 to Ethernet' dongle was used instead and it worked fine.
@@ -15,15 +15,16 @@ The project uses libvirt KVM virtual machines and Centos 7, (the perfSONAR/MaDDa
 
 Build the base system with its own hard coded MAC and IP, **with the user 'vagrant' (sudo enabled) and any pword you'll remember**. Use Centos7, do a minimal install and add the EPEL repository, do a final 'update'.
 
-The base host needs two ethernet interfaces, but only one needs to be active.  The easiest way to get this setup is to only plug in one ethernet cable to the base system during the initial install.  Once Centos is installed, plug in the second ethernet cable into the second port or plug in the USB-enet adapter with the ethernet cable connected.  Then use the following commands:
+The base host needs two ethernet interfaces, but only one should to be active.  The easiest way to get this setup is to only plug in one ethernet cable to the base system during the initial install.  Once Centos is installed, plug in the second ethernet cable into the second port or plug in the USB-enet adapter with the ethernet cable connected.  Then use the following commands:
 ```
 ip a
    (use this to identify the second interface, on the Nuc, with USB-enet dongle, it is
    enp0s20f0u2 typically if the network has DHCP enabled, this will be assigned an IP
    address when the cable is plugged in)
 sudo nmcli dev disconnect enp0s20f0u2
+   (this disconnects the port but leaves it in an 'up' state)
 ip a
-   (the second interface should still be listed, and up, but not have any IP addresses)
+   (confirm the second interface is still listed, and up, but does not have any IP addresses)
 ```
 
 
@@ -31,10 +32,9 @@ Once that is done you'll need to load Ansible and Vagrant. Ansible is a straight
 
 Tool install on Centos 7:
 ```
-sudo yum install -y ansible
 sudo yum install -y yum-utils
 sudo yum-config-manager --add-rep https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
-sudo yum -y install libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel
+sudo yum -y install ansible vagrant rsync libvirt-daemon-kvm libvirt-client vagrant gcc-c++ make libstdc++-devel libvirt-devel
 sudo systemctl enable --now libvirtd
   
 sudo usermod -a -G libvirt $( id -un ) 
@@ -42,7 +42,7 @@ newgrp libvirt
 
 vagrant plugin install vagrant-libvirt
 
-See this URL for more info: https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/
+      (See this [URL](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info)
 ```
 
 Make a SSH key for the Vagrant user:
@@ -51,10 +51,16 @@ ssh-keygen -o -a 256 -t ed25519
 ```
 
 
+The project can be made easier to deploy if there is a managed DHCP and DNS server available.  For this 'sampler', assume you don't have these available.  You will need to have 7 IPs available on the same network segment.  Review the table below and create a similar one for your deployment.  
+
 With all of this accomplished, there are just a few more things to establish.  To start you'll need to have management access to a DHCP. For networking IPs, you could be bold and use a public network or more likely use a non-routable private segment. The project files use the 192.168.1.0/24 net, but that can be adjusted if needed (see maddash.yml).
 
 
-Next let's plan the name, IP, and MAC addr needed for the project.
+Here is the chart for my systems.  You'll need to make one of these using your available IPs (and names, perhaps).  VM MAC addresses are ephemeral in nature, so using the ones suggested would be easiest, though not required.
+
+Second host interface name:  enp0s20f0u2
+
+Address segment for the IPs in use:  192.168.1.0/24
 
 |Name |IP# |Mac Addr |
 | ---| ---| ---|
@@ -67,10 +73,18 @@ Next let's plan the name, IP, and MAC addr needed for the project.
 |dj2|192.168.1.215|52:54:00:73:6f:46|
 |dj3|192.168.1.216|52:54:00:73:6f:47|
 
-If you make changes to the above table, plan to make similar edits to: Vagrantfile, review all the .yml files and possibly mesh.json & disjoint.json.
+When you make changes to the above chart, plan to make similar edits to:
+
+top section of Vagrantfile
+
+top sections of both mesh.json and disjoint.json
+
+the hosts file
+
+Then the IP for that MaDDash server is used in several files.  If you can leave it at 192.168.1.213, you'll save yourself some edits.  If not plan to edit:
+
+Testpoint-MaDDashbuild.yml 2 instances of 192.168.1.213 and one use of the address segment
+Maddash-dj.yml  2 instances of 192.168.1.213
 
 
-To set the context, VMs create their own MAC addresses, thus the set suggested will be fine, as the suggested MAC addrs will be seeded to the VMs. From the MAC address, the DCHP server should provide a fixed IP number indicated.  Lastly, depending on your setup, you may be able to assign a private or public FQDN for each planned VM.
-
-
-Now that the base system is done and a plan the VM names, IP, MAC addr has been created, return to the project [README.md/Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
+Now that the base system is done and a updated chart in hand, return to the project [README.md/Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
