@@ -42,7 +42,7 @@ newgrp libvirt
 
 vagrant plugin install vagrant-libvirt
 
-      See this [URL](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info.
+      See this [link](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info.
 ```
 
 Make a SSH key for the Vagrant user:
@@ -76,14 +76,18 @@ Here is the chart for my systems.  You'll need to make one of these using your a
 When you make changes to the above chart, plan to make similar edits to:
 
 top section of Vagrantfile
+
 top sections of both mesh.json and disjoint.json
+
 the hosts file
 
-Then the IP for that MaDDash server is used in several files.  If you can leave it at 192.168.1.213, you'll save yourself some edits.  If not plan to edit:
+
+Then the IP for that MaDDash server is used in several files.
+
 
 Testpoint-MaDDashbuild.yml.    2 instances of 192.168.1.213 and one use of the address segment
 
 Maddash-dj.yml     2 instances of 192.168.1.213
 
 
-Now that the base system is done and an updated chart in hand, return to the project [README.md/Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
+Now that the base system is done and an updated chart in hand, return to the project [README.md](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
