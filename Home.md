@@ -56,7 +56,7 @@ The project can be made easier to deploy if there is a managed DHCP and DNS serv
 Here is the chart for my systems.  You'll need to make one of these using your available IPs (and names, perhaps).  VM MAC addresses are ephemeral in nature, so using the ones suggested would be easiest, though not required.
 
 
-##Chart for perfSONAR-Sampler
+## Chart for perfSONAR-Sampler
 
 **Second host interface name:**  enp0s20f0u2
 
@@ -90,4 +90,4 @@ Then the IP for that MaDDash server is used in several files.
 **Maddash-dj.yml**     2 instances of 192.168.1.213
 
 
-Now the base system is done and with an updated chart in hand, return to the project [README.md-Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
+Now the base system is done and with an updated chart in hand, return to the project [README.md-Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-and-configure-the-vms) page for more steps.
