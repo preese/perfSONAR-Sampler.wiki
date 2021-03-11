@@ -19,7 +19,7 @@ The base host needs two ethernet interfaces, but only one should to be active.  
 ```
 ip a
    (use this to identify the second interface, on the Nuc, with USB-enet dongle, it is
-   enp0s20f0u2 typically if the network has DHCP enabled, this will be assigned an IP
+   enp0s20f0u2, if the network has DHCP enabled, this may be assigned an IP
    address when the cable is plugged in)
 sudo nmcli dev disconnect enp0s20f0u2
    (this disconnects the port but leaves it in an 'up' state)
@@ -41,9 +41,8 @@ sudo usermod -a -G libvirt $( id -un )
 newgrp libvirt
 
 vagrant plugin install vagrant-libvirt
-
-      See this [link](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info.
 ```
+See this [link](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info.
 
 Make a SSH key for the Vagrant user:
 ```
@@ -51,12 +50,13 @@ ssh-keygen -o -a 256 -t ed25519
 ```
 
 
-The project can be made easier to deploy if there is a managed DHCP and DNS server available.  For this 'sampler', assume you don't have these available.  You will need to have 7 IPs available on the same network segment.  Review the table below and create a similar one for your deployment.  
-
-With all of this accomplished, there are just a few more things to establish.  To start you'll need to have management access to a DHCP. For networking IPs, you could be bold and use a public network or more likely use a non-routable private segment. The project files use the 192.168.1.0/24 net, but that can be adjusted if needed (see maddash.yml).
+The project can be made easier to deploy if there is a managed DHCP and DNS server available.  For this 'sampler', it assumes you don't have these available.  You will need to have 7 IPs available on the same network segment.  Review the chart below and create a similar chart for your deployment.  
 
 
 Here is the chart for my systems.  You'll need to make one of these using your available IPs (and names, perhaps).  VM MAC addresses are ephemeral in nature, so using the ones suggested would be easiest, though not required.
+
+
+##Chart for perfSONAR-Sampler
 
 **Second host interface name:**  enp0s20f0u2
 
@@ -75,19 +75,19 @@ Here is the chart for my systems.  You'll need to make one of these using your a
 
 When you make changes to the above chart, plan to make similar edits to:
 
-top section of Vagrantfile
+top section of **Vagrantfile**
 
-top sections of both mesh.json and disjoint.json
+top sections of both **mesh.json** and **disjoint.json**
 
-the hosts file
+the **hosts** file
 
 
 Then the IP for that MaDDash server is used in several files.
 
 
-Testpoint-MaDDashbuild.yml.    2 instances of 192.168.1.213 and one use of the address segment
+**Testpoint-MaDDashbuild.yml**    2 instances of 192.168.1.213 and one use of the address segment
 
-Maddash-dj.yml     2 instances of 192.168.1.213
+**Maddash-dj.yml**     2 instances of 192.168.1.213
 
 
-Now that the base system is done and an updated chart in hand, return to the project [README.md](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
+Now the base system is done and with an updated chart in hand, return to the project [README.md-Building the VMs](https://github.com/preese/perfSONAR-Sampler/blob/main/README.md#building-the-vms) page for more steps.
