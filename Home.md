@@ -30,6 +30,12 @@ ip a
 
 Once that is done you'll need to load Ansible and Vagrant. Ansible is a straight forward yum install. Vagrant has a yum component and the libvirt provisioner needs to be added.
 
+
+Make a SSH key for the Vagrant user:
+```
+ssh-keygen -o -a 256 -t ed25519
+```
+
 Tool install on Centos 7:
 ```
 sudo yum install -y yum-utils
@@ -43,11 +49,6 @@ newgrp libvirt
 vagrant plugin install vagrant-libvirt
 ```
 See this [link](https://www.onyxpoint.com/blog/vagrant-libvirt-on-centos-7/) for more info.
-
-Make a SSH key for the Vagrant user:
-```
-ssh-keygen -o -a 256 -t ed25519
-```
 
 
 The project can be made easier to deploy if there is a managed DHCP and DNS server available.  For this 'sampler', it assumes you don't have these available.  You will need to have 7 IPs available on the same network segment.  Review the chart below and create a similar chart for your deployment.  
