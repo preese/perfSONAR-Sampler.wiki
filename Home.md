@@ -40,9 +40,7 @@ Tool install on Centos 7:
 ```
 sudo yum install -y yum-utils
 sudo yum-config-manager --add-rep https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
-sudo yum -y install ansible vagrant rsync libvirt-daemon-kvm libvirt-client gcc-c++ make libstdc++-devel libvirt-devel
-sudo systemctl enable --now libvirtd
-  
+sudo yum install -y ansible vagrant rsync gcc gcc-c++ libguestfs-tools libstdc++-devel libvirt libvirt-client libvirt-daemon-kvm libvirt-devel libxml2-devel libxslt-devel make rsync ruby-devel   
 sudo usermod -a -G libvirt $( id -un ) 
 newgrp libvirt
 
