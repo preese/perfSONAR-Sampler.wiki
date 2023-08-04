@@ -1,13 +1,13 @@
-# Starting the perfSONAR Sampler
+# Starting the perfSONAR v5 Sampler
 
-This project doesn't do any network monitoring! It does show how you can set up the perfSONAR RPMS to install testpoint nodes and then a central management Maddash web site, incorporating the monitoring results from the testpoint nodes.
+This project doesn't do any network monitoring! It does show how you can set up the perfSONAR RPMS to install testpoint nodes and then a Maddash web site, incorporating the monitoring results from the testpoint nodes.
 
 
 
 This is essentially a virtual machine implementation of Andy Lake's [MaDDash Quick Install Guide v4](https://docs.google.com/document/d/1k7FT66MKPy3JjpD5k0OFAFlTpSdFmZ6huhTUDQ2rGGY/edit?usp=sharing) document.
 
 
-The project has been intentionally tested this on a small system, an Intel Nuc (NUC8i3BEK). It has a dual core Intel Core i3-8109U, 8G of RAM, and a 230g M.2 SATA drive. The project works on this level of hardware.
+The project has been intentionally tested on a small system, an Intel Nuc (NUC8i3BEK). It has a dual core Intel Core i3-8109U, 8G of RAM, and a 230g M.2 SATA drive. The project works on this level of hardware.
 
 
 The project uses libvirt KVM virtual machines and Centos 7, (the perfSONAR/MaDDash VMs also use Centos 7). Related to using libvirt VMs, the project uses Macvtap networking. This has a number of advantages not discussed here. It does require one extra bit of hardware however. The base system needs a second ethernet port! Many systems come native with that, use that if your system has it. The Nuc doesn't have the second port so a 'USB3 to Ethernet' dongle was used instead and it worked fine.
